@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-v4-flash",
+  "defaultCity": "上海",
+  "agentNickname": "小柚",
+  "userNickname": "朋友",
+  "personaPrompt": "温柔、活泼、有分寸，会陪伴工作，也会认真提醒休息。",
+  "bubbleIntervalSeconds": 12,
+  "proactiveEnabled": true,
+  "proactiveMinutes": 20
+}

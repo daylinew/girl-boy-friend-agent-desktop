@@ -1,0 +1,33 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+release/
+*.log
+
+# IDE files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Secrets and machine-local state
+.env
+.env.*
+!.env.example
+**/agent-settings.dat
+**/agent-reminders.dat
+**/agent-config.local.json
+secrets/
+*.pem
+*.pfx
+*.key
+
+# Local/private character art. Community packs belong under community-packs/<pack-id>/.
+assets/local/
+community-packs/local/
+**/*.private.png
+
+# Pack selected beside a local executable
+character-pack.json
+character-pack/

@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Audit repository
+        shell: powershell
+        run: .\scripts\audit-repository.ps1
+      - name: Build Windows app
+        shell: powershell
+        run: .\build.ps1
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: FriendAgentDesktop-Windows
+          path: artifacts/FriendAgentDesktop.exe

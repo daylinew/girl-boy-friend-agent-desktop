@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/character-pack.schema.json",
+  "id": "replace-with-pack-id",
+  "name": "角色包名称",
+  "version": "1.0.0",
+  "author": "GitHub 用户名",
+  "license": "CC-BY-4.0",
+  "actions": {
+    "idle": "idle.png",
+    "morning": "morning.png",
+    "cheer": "cheer.png",
+    "lunch": "lunch.png",
+    "stretch": "stretch.png",
+    "go-home": "go-home.png",
+    "overtime": "overtime.png",
+    "sleepy": "sleepy.png"
+  }
+}

@@ -1,0 +1,35 @@
+name: Character pack proposal
+description: 提交或讨论新的桌宠动作角色包
+title: "[Character Pack] "
+labels: [character-pack]
+body:
+  - type: input
+    id: pack-id
+    attributes:
+      label: Pack ID
+      description: 使用小写字母、数字和连字符
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: 例如 CC-BY-4.0 或 CC0-1.0
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 生成提示词与工具
+      description: 请说明生成工具、提示词、参考图来源和必要授权，不要包含 API 密钥。
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights confirmation
+      options:
+        - label: 我有权按上述许可证公开并再分发这些图片。
+          required: true
+        - label: 图片不包含真实 API 密钥、个人数据或未经授权的真人肖像。
+          required: true
