@@ -212,7 +212,7 @@ namespace FriendAgentDesktop
             _random = new Random();
             _autoActions = true;
             _autoBubbles = true;
-            _chatPanelVisible = true;
+            _chatPanelVisible = false;
             _agentBusy = false;
             _manualAction = null;
             _manualActionUntil = DateTime.MinValue;
@@ -252,7 +252,7 @@ namespace FriendAgentDesktop
             _currentAction = "idle";
             _petImage.Source = _actionImages[_currentAction];
             _petImage.Stretch = Stretch.Uniform;
-            _petImage.ToolTip = "拖动移动 · 滚轮缩放 · 双击互动 · 右键菜单";
+            _petImage.ToolTip = "单击显示/隐藏聊天框 · 拖动移动 · 滚轮缩放 · 双击互动 · 右键菜单";
             RenderOptions.SetBitmapScalingMode(_petImage, BitmapScalingMode.HighQuality);
             _root.Children.Add(_petImage);
 
@@ -314,6 +314,7 @@ namespace FriendAgentDesktop
             _chatPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
             _chatPanel.VerticalAlignment = VerticalAlignment.Bottom;
             _chatPanel.Child = chatContent;
+            _chatPanel.Visibility = Visibility.Collapsed;
             Panel.SetZIndex(_chatPanel, 12);
             _root.Children.Add(_chatPanel);
             UpdateAgentStatus();
@@ -564,6 +565,8 @@ namespace FriendAgentDesktop
                 return;
             }
 
+            double oldLeft = Left;
+            double oldTop = Top;
             try
             {
                 DragMove();
@@ -571,6 +574,11 @@ namespace FriendAgentDesktop
             catch (InvalidOperationException)
             {
                 // DragMove can end between mouse messages; no recovery is needed.
+            }
+
+            if (Math.Abs(Left - oldLeft) <= 3.0 && Math.Abs(Top - oldTop) <= 3.0)
+            {
+                ToggleChatPanel();
             }
         }
 
@@ -734,11 +742,10 @@ namespace FriendAgentDesktop
             }
 
             _chatInput.Clear();
-            await AskAgentAsync(message, true, true);
+            await AskAgentAsync(message, true);
         }
 
-        private async Task<string> AskAgentAsync(string prompt, bool rememberUser,
-            bool showThinking)
+        private async Task<string> AskAgentAsync(string prompt, bool rememberUser)
         {
             if (_agentBusy)
             {
@@ -748,10 +755,6 @@ namespace FriendAgentDesktop
             _agentBusy = true;
             _chatInput.IsEnabled = false;
             _sendButton.IsEnabled = false;
-            if (showThinking)
-            {
-                ShowSpeech("让我想想…", 7.0);
-            }
 
             try
             {
@@ -800,7 +803,7 @@ namespace FriendAgentDesktop
             {
                 string prompt = "这是一次桌宠主动搭话，不是用户刚发来的问题。请根据当前时间、" +
                     "工作节奏和最近对话，自然地说一句关心、鼓励或轻松的小问题，避免重复提醒。";
-                await AskAgentAsync(prompt, false, false);
+                await AskAgentAsync(prompt, false);
             }
 
             ScheduleNextProactive();
